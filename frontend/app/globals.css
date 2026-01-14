@@ -1,0 +1,517 @@
+@import "tailwindcss";
+
+/* ============================================
+   DUOLINGO-STYLE DESIGN SYSTEM
+   Complete Light & Dark Mode Support
+   ============================================ */
+
+:root {
+  /* Duolingo Brand Colors */
+  --duo-green: #58cc02;
+  --duo-green-dark: #46a302;
+  --duo-green-light: #89e219;
+  --duo-green-bg: #d7ffb8;
+  --duo-blue: #1cb0f6;
+  --duo-blue-dark: #1899d6;
+  --duo-blue-light: #84d8ff;
+  --duo-blue-bg: #ddf4ff;
+  --duo-purple: #ce82ff;
+  --duo-purple-dark: #a855f7;
+  --duo-red: #ff4b4b;
+  --duo-red-dark: #ea2b2b;
+  --duo-orange: #ff9600;
+  --duo-orange-dark: #e68600;
+  --duo-yellow: #ffc800;
+  --duo-yellow-dark: #e6b400;
+  --duo-pink: #ff86d0;
+  
+  /* Light Mode Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f7f7;
+  --bg-tertiary: #e5e5e5;
+  --text-primary: #3c3c3c;
+  --text-secondary: #777777;
+  --text-muted: #afafaf;
+  --border-color: #e5e5e5;
+  --border-hover: #d1d1d1;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --sidebar-bg: #ffffff;
+  --topbar-bg: #ffffff;
+  --input-bg: #ffffff;
+  --hover-bg: #f7f7f7;
+  --active-bg: #e5e5e5;
+  --nav-active: #ddf4ff;
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+/* Dark Mode Colors */
+.dark {
+  --bg-primary: #131f24;
+  --bg-secondary: #1a2c35;
+  --bg-tertiary: #243b47;
+  --text-primary: #ffffff;
+  --text-secondary: #afafaf;
+  --text-muted: #6b7b84;
+  --border-color: #37464f;
+  --border-hover: #4a5a63;
+  --card-bg: #1a2c35;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --sidebar-bg: #131f24;
+  --topbar-bg: #131f24;
+  --input-bg: #1a2c35;
+  --hover-bg: #243b47;
+  --active-bg: #37464f;
+  --nav-active: #2b4a3e;
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+body {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.duo-app {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.duo-main {
+  background: var(--bg-secondary);
+}
+
+/* ============================================
+   DUOLINGO BUTTONS
+   ============================================ */
+
+.btn-duo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transform: translateY(0);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-duo:active {
+  transform: translateY(4px);
+}
+
+.btn-duo-green {
+  background: var(--duo-green);
+  color: white;
+  box-shadow: 0 4px 0 var(--duo-green-dark);
+}
+
+.btn-duo-green:hover {
+  filter: brightness(1.05);
+}
+
+.btn-duo-green:active {
+  box-shadow: 0 0 0 var(--duo-green-dark);
+}
+
+.btn-duo-blue {
+  background: var(--duo-blue);
+  color: white;
+  box-shadow: 0 4px 0 var(--duo-blue-dark);
+}
+
+.btn-duo-blue:hover {
+  filter: brightness(1.05);
+}
+
+.btn-duo-blue:active {
+  box-shadow: 0 0 0 var(--duo-blue-dark);
+}
+
+.btn-duo-outline {
+  background: var(--bg-primary);
+  color: var(--duo-blue);
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 0 var(--border-color);
+}
+
+.btn-duo-outline:hover {
+  background: var(--hover-bg);
+}
+
+.btn-duo-outline:active {
+  box-shadow: 0 0 0 var(--border-color);
+}
+
+/* ============================================
+   DUOLINGO CARDS
+   ============================================ */
+
+.duo-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.2s ease;
+}
+
+.duo-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 20px var(--card-shadow);
+}
+
+.duo-card-interactive {
+  cursor: pointer;
+}
+
+.duo-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.duo-card-interactive:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   DUOLINGO INPUTS
+   ============================================ */
+
+.duo-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--input-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.duo-input:focus {
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 4px var(--duo-blue-bg);
+}
+
+.dark .duo-input:focus {
+  box-shadow: 0 0 0 4px rgba(28, 176, 246, 0.2);
+}
+
+.duo-input::placeholder {
+  color: var(--text-muted);
+}
+
+.duo-select {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--input-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+}
+
+.duo-select:focus {
+  border-color: var(--duo-blue);
+}
+
+/* ============================================
+   DUOLINGO PROGRESS BAR
+   ============================================ */
+
+.duo-progress {
+  height: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.duo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--duo-green-light), var(--duo-green));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* ============================================
+   SIDEBAR STYLES
+   ============================================ */
+
+.duo-sidebar {
+  background: var(--sidebar-bg);
+  border-right: 2px solid var(--border-color);
+}
+
+.duo-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.duo-sidebar-link:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.duo-sidebar-link.active {
+  background: var(--nav-active);
+  color: var(--duo-blue);
+}
+
+.dark .duo-sidebar-link.active {
+  background: var(--nav-active);
+  color: var(--duo-green);
+}
+
+/* ============================================
+   TOPBAR STYLES
+   ============================================ */
+
+.duo-topbar {
+  background: var(--topbar-bg);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.duo-stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid;
+}
+
+.duo-stat-badge-streak {
+  background: rgba(255, 150, 0, 0.1);
+  border-color: rgba(255, 150, 0, 0.3);
+  color: var(--duo-orange);
+}
+
+.duo-stat-badge-gems {
+  background: rgba(28, 176, 246, 0.1);
+  border-color: rgba(28, 176, 246, 0.3);
+  color: var(--duo-blue);
+}
+
+/* ============================================
+   BOTTOM NAV STYLES
+   ============================================ */
+
+.duo-bottom-nav {
+  background: var(--bg-primary);
+  border-top: 2px solid var(--border-color);
+}
+
+.duo-bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 12px;
+  min-width: 64px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.duo-bottom-nav-link.active {
+  color: var(--duo-green);
+}
+
+.duo-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+
+.duo-bottom-nav-link.active .duo-nav-icon {
+  background: rgba(88, 204, 2, 0.15);
+}
+
+/* ============================================
+   COURSE CARDS
+   ============================================ */
+
+.duo-course-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.duo-course-card:hover {
+  border-color: var(--duo-green);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px var(--card-shadow);
+}
+
+.duo-course-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: white;
+}
+
+/* ============================================
+   MODAL STYLES
+   ============================================ */
+
+.duo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.duo-modal {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 2px solid var(--border-color);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+
+.duo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.duo-badge-green {
+  background: rgba(88, 204, 2, 0.15);
+  color: var(--duo-green);
+}
+
+.duo-badge-blue {
+  background: rgba(28, 176, 246, 0.15);
+  color: var(--duo-blue);
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+
+.duo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, var(--duo-green), var(--duo-blue));
+}
+
+/* ============================================
+   LOADER
+   ============================================ */
+
+.duo-loader {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--bg-tertiary);
+  border-top-color: var(--duo-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.text-duo-green { color: var(--duo-green); }
+.text-duo-blue { color: var(--duo-blue); }
+.text-duo-orange { color: var(--duo-orange); }
+
+.bg-card { background: var(--card-bg); }
+.bg-primary { background: var(--bg-primary); }
+.bg-secondary { background: var(--bg-secondary); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.border-default { border-color: var(--border-color); }

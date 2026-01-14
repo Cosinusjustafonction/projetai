@@ -1,59 +1,32 @@
-# Byte-compiled / optimized / DLL files
+# Environment files with secrets
+.env
+.env.example
+.env.local
+.env.*.local
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# pyenv
-.python-version
-
-# Environments
-.env
-.venv
-env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+.venv/
+
+# Node
+node_modules/
+.next/
 
 # IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# Docker
-.docker/
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Static files
-staticfiles/
+# Logs
+*.log
+
+# Database
+vector_db/

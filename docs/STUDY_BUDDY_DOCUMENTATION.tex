@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+% Page geometry
+\geometry{margin=1in}
+
+% Colors
+\definecolor{primary}{RGB}{88, 204, 2}
+\definecolor{secondary}{RGB}{28, 176, 246}
+\definecolor{warning}{RGB}{255, 193, 7}
+\definecolor{danger}{RGB}{220, 53, 69}
+\definecolor{darkbg}{RGB}{24, 24, 24}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary,
+    pdftitle={Study Buddy - AI Learning Platform Documentation},
+    pdfauthor={Study Buddy Team}
+}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primary}{\textbf{Study Buddy}}}
+\fancyhead[R]{\textcolor{gray}{AI Learning Platform}}
+\fancyfoot[C]{\thepage}
+
+% Title formatting
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{\thesubsection}{1em}{}
+
+% Custom checkbox command
+\newcommand{\checkbox}{$\square$}
+\newcommand{\checkedbox}{$\boxtimes$}
+
+% Custom boxes
+\newtcolorbox{featurebox}[1]{
+    colback=primary!5,
+    colframe=primary,
+    title=#1,
+    fonttitle=\bfseries
+}
+
+\newtcolorbox{warningbox}{
+    colback=warning!10,
+    colframe=warning!80!black,
+    title=\textbf{Warning},
+    fonttitle=\color{black}
+}
+
+\newtcolorbox{problembox}{
+    colback=danger!5,
+    colframe=danger,
+    title=\textbf{Known Issues},
+    fonttitle=\color{white}
+}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\textcolor{primary}{Study Buddy}\par}
+    \vspace{0.5cm}
+    {\Large\textcolor{secondary}{AI-Powered Learning Platform}\par}
+    
+    \vspace{2cm}
+    
+    {\large Documentation \& User Guide\par}
+    
+    \vspace{1cm}
+    
+    {\large Version 1.0\par}
+    {\large January 2026\par}
+    
+    \vfill
+    
+    \begin{tcolorbox}[colback=darkbg,colframe=primary,width=0.8\textwidth]
+        \centering
+        \textcolor{white}{\textbf{Features:} Deep Dive • Flashcards • QCM Quiz • Learning Path • Mock Exams • Labs}
+    \end{tcolorbox}
+    
+    \vspace{2cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================
+\section{Introduction}
+% ============================================
+
+Study Buddy is an AI-powered learning platform designed to help students learn more effectively using advanced AI technologies. The platform provides various learning tools that leverage uploaded course materials (PDFs) to generate personalized learning content.
+
+\subsection{System Architecture}
+
+\begin{itemize}
+    \item \textbf{Frontend:} Next.js with React, TypeScript, and Tailwind CSS
+    \item \textbf{Backend:} FastAPI (Python) with multiple AI agents
+    \item \textbf{Database:} MongoDB for data storage
+    \item \textbf{Vector Store:} ChromaDB for document embeddings (RAG)
+    \item \textbf{AI Providers:} Anthropic Claude, OpenAI GPT, Google Gemini
+\end{itemize}
+
+% ============================================
+\section{User Roles}
+% ============================================
+
+\subsection{Student}
+Students can:
+\begin{itemize}
+    \item View enrolled courses
+    \item Access AI learning tools
+    \item Generate flashcards, quizzes, and summaries
+    \item Follow learning paths
+    \item Take mock exams
+    \item Complete labs
+\end{itemize}
+
+\subsection{Teacher}
+Teachers can:
+\begin{itemize}
+    \item Create and manage courses
+    \item Upload course materials (PDFs)
+    \item Create labs for students
+    \item View student progress
+\end{itemize}
+
+\subsection{Responsible (Admin)}
+Administrators can:
+\begin{itemize}
+    \item Manage schools, majors, and courses
+    \item Manage users (students, teachers)
+    \item Assign courses to majors
+    \item View system-wide analytics
+\end{itemize}
+
+% ============================================
+\section{How to Use the Platform}
+% ============================================
+
+\subsection{Accessing Courses}
+
+\begin{enumerate}
+    \item Navigate to \texttt{/courses} from the main menu
+    \item Click on a course to view its details
+    \item You will see the course materials (PDFs) on the left
+    \item Select materials to use for AI tools (optional)
+    \item Choose an AI tool from the available options
+\end{enumerate}
+
+\subsection{AI Learning Tools}
+
+\begin{featurebox}{Deep Dive}
+Get comprehensive explanations of any topic from your course materials.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Deep Dive" tool
+    \item Enter a topic or select course materials
+    \item Click "Generate"
+    \item Read the detailed explanation with key takeaways
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{Flashcards}
+Generate study flashcards from course content.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Flashcards" tool
+    \item Enter a topic or select materials
+    \item Set number of cards (default: 10)
+    \item Click "Generate"
+    \item Flip through cards to study
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{QCM Quiz}
+Take multiple-choice quizzes to test your knowledge.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Quiz" tool
+    \item Enter a topic
+    \item Set number of questions
+    \item Answer each question
+    \item Submit to see your score
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{Summary}
+Get a concise summary of any topic.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Summary" tool
+    \item Enter a topic
+    \item Click "Generate"
+    \item Read the structured summary
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{Learning Path}
+Follow a Duolingo-style guided learning path with progressive content.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Learning Path" tool
+    \item Click "Generate Path"
+    \item Complete nodes in order (locked nodes unlock as you progress)
+    \item Each node contains detailed content to learn
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{Mock Exam}
+Take comprehensive written exams with detailed answers.
+
+\textbf{How to use:}
+\begin{enumerate}
+    \item Select "Mock Exam" tool
+    \item Set number of questions and duration
+    \item Click "Generate Exam"
+    \item Answer all questions (text-based)
+    \item Submit to see answers and grading
+\end{enumerate}
+\end{featurebox}
+
+\begin{featurebox}{Labs}
+Complete hands-on coding labs or create new ones.
+
+\textbf{Modes:}
+\begin{itemize}
+    \item \textbf{Solve Mode:} Complete labs uploaded by teachers
+    \item \textbf{Create Mode:} Generate new labs from course materials
+\end{itemize}
+\end{featurebox}
+
+% ============================================
+\section{For Teachers}
+% ============================================
+
+\subsection{Uploading Course Materials}
+
+\begin{enumerate}
+    \item Navigate to your course
+    \item Click "Upload Material"
+    \item Select a PDF file
+    \item The system will automatically:
+    \begin{itemize}
+        \item Extract text from the PDF
+        \item Split it into chunks
+        \item Generate embeddings
+        \item Store in the vector database
+    \end{itemize}
+    \item Materials become available for AI tools
+\end{enumerate}
+
+\subsection{Creating Labs}
+
+\begin{enumerate}
+    \item Go to the Labs section
+    \item Click "Create Lab"
+    \item Define:
+    \begin{itemize}
+        \item Lab title and description
+        \item Steps with instructions
+        \item Expected solutions
+        \item Hints for students
+    \end{itemize}
+    \item Assign to a course
+    \item Students can then solve the lab
+\end{enumerate}
+
+% ============================================
+\section{For Administrators}
+% ============================================
+
+\subsection{Managing Schools}
+\begin{enumerate}
+    \item Navigate to \texttt{/responsible}
+    \item Use the "Schools" tab to add/edit/delete schools
+\end{enumerate}
+
+\subsection{Managing Majors}
+\begin{enumerate}
+    \item Use the "Majors" tab
+    \item Create majors and assign them to schools
+    \item Assign courses to majors
+\end{enumerate}
+
+\subsection{Managing Users}
+\begin{enumerate}
+    \item Use the "Users" tab
+    \item Create students or teachers
+    \item Assign them to majors/courses
+\end{enumerate}
+
+% ============================================
+\section{API Endpoints}
+% ============================================
+
+\subsection{AI Endpoints}
+
+\begin{longtable}{|p{4cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\
+\hline
+\endhead
+/api/ai/deep-dive & POST & Generate deep dive explanation \\
+\hline
+/api/ai/flashcards & POST & Generate flashcards \\
+\hline
+/api/ai/qcm & POST & Generate QCM quiz \\
+\hline
+/api/ai/summary & POST & Generate summary \\
+\hline
+/api/ai/notes & POST & Generate notes \\
+\hline
+/api/ai/learning-path/generate & POST & Generate learning path \\
+\hline
+/api/ai/learning-path/complete-node & POST & Complete a path node \\
+\hline
+/api/ai/mock-exams/generate & POST & Generate mock exam \\
+\hline
+/api/ai/mock-exams/start & POST & Start an exam session \\
+\hline
+/api/ai/mock-exams/grade & POST & Grade exam answers \\
+\hline
+/api/ai/labs/generate & POST & Generate a lab \\
+\hline
+/api/ai/labs/check-step & POST & Check lab step \\
+\hline
+\end{longtable}
+
+% ============================================
+\section{Known Issues \& Problems to Solve}
+% ============================================
+
+\begin{problembox}
+The following issues have been identified and need to be resolved:
+\end{problembox}
+
+\subsection{Critical Issues (P0)}
+
+\begin{enumerate}[label=\checkbox]
+    \item \textbf{Learning Path JSON Parsing Failure}
+    \begin{itemize}
+        \item \textit{Error:} \texttt{Expecting value: line 1 column 2 (char 1)}
+        \item \textit{Cause:} LLM returns JSON with newlines inside strings
+        \item \textit{Location:} \texttt{agents/learning\_path\_agent.py}
+        \item \textit{Impact:} Learning paths show default/empty content
+    \end{itemize}
+    
+    \item \textbf{Mock Exam JSON Parsing Failure}
+    \begin{itemize}
+        \item \textit{Error:} \texttt{Expecting value: line 1 column 2 (char 1)}
+        \item \textit{Cause:} Same JSON parsing issue as Learning Path
+        \item \textit{Location:} \texttt{agents/mock\_exam\_agent.py}
+        \item \textit{Impact:} Mock exams show default questions, not course content
+    \end{itemize}
+    
+    \item \textbf{Incomplete JSON Detection}
+    \begin{itemize}
+        \item \textit{Warning:} \texttt{Detected incomplete JSON: brackets=1, braces=1}
+        \item \textit{Cause:} LLM response gets truncated or has unbalanced brackets
+        \item \textit{Impact:} JSON repair fails, falls back to defaults
+    \end{itemize}
+\end{enumerate}
+
+\subsection{High Priority Issues (P1)}
+
+\begin{enumerate}[label=\checkbox]
+    \item \textbf{Learning Path Nodes Don't Unlock}
+    \begin{itemize}
+        \item \textit{Issue:} Completing a node doesn't unlock the next one
+        \item \textit{Location:} Frontend node completion logic
+        \item \textit{Expected:} Completing node N should unlock node N+1
+    \end{itemize}
+    
+    \item \textbf{Learning Path Nodes Have No Content}
+    \begin{itemize}
+        \item \textit{Issue:} Nodes have titles but empty content
+        \item \textit{Cause:} JSON parsing failure causes fallback to title-only nodes
+        \item \textit{Expected:} Each node should have detailed educational content
+    \end{itemize}
+    
+    \item \textbf{Labs "Solve" Mode Not Showing Teacher Labs}
+    \begin{itemize}
+        \item \textit{Issue:} Solve mode shows empty list
+        \item \textit{Expected:} Should show labs uploaded by teachers
+        \item \textit{Location:} Lab fetching logic in frontend/backend
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Medium Priority Issues (P2)}
+
+\begin{enumerate}[label=\checkbox]
+    \item \textbf{Score Threshold Too High}
+    \begin{itemize}
+        \item \textit{Issue:} RAG returns 0 results due to high score threshold
+        \item \textit{Status:} FIXED - Changed from 0.3 to 0.1
+        \item \textit{Files:} \texttt{ai\_routes.py}, \texttt{rag\_agent.py}, \texttt{vector\_store.py}
+    \end{itemize}
+    
+    \item \textbf{Course Name Mismatch in Vector Store}
+    \begin{itemize}
+        \item \textit{Issue:} Course named "Intro to Python" but contains Neo4j content
+        \item \textit{Cause:} Wrong PDF uploaded to wrong course
+        \item \textit{Impact:} AI tools return irrelevant content
+    \end{itemize}
+    
+    \item \textbf{Flashcards Only Use Topic Title}
+    \begin{itemize}
+        \item \textit{Issue:} Generated flashcards don't include document content
+        \item \textit{Expected:} Should use RAG context from course materials
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Low Priority Issues (P3)}
+
+\begin{enumerate}[label=\checkbox]
+    \item \textbf{CSS Class Conflicts}
+    \begin{itemize}
+        \item \textit{Issue:} Some components have conflicting flex/inline-flex
+        \item \textit{Status:} FIXED in some places
+        \item \textit{Impact:} Minor visual issues
+    \end{itemize}
+    
+    \item \textbf{Missing TypeScript Types}
+    \begin{itemize}
+        \item \textit{Issue:} Some API responses lack proper typing
+        \item \textit{Impact:} Developer experience, potential runtime errors
+    \end{itemize}
+    
+    \item \textbf{No Loading States for Some Operations}
+    \begin{itemize}
+        \item \textit{Issue:} Some async operations don't show loading indicators
+        \item \textit{Impact:} User confusion during long operations
+    \end{itemize}
+\end{enumerate}
+
+% ============================================
+\section{Technical Details}
+% ============================================
+
+\subsection{JSON Parsing Issue - Root Cause}
+
+The LLM (Claude/GPT) returns JSON with literal newlines inside string values:
+
+\begin{verbatim}
+{
+  "title": "Introduction",
+  "content": "This is line 1.
+This is line 2 with a newline inside the string."
+}
+\end{verbatim}
+
+This is invalid JSON. The \texttt{\_repair\_json} function attempts to fix this but currently fails.
+
+\textbf{Proposed Solutions:}
+\begin{enumerate}
+    \item Ask LLM to escape newlines (\texttt{\textbackslash n}) in the prompt
+    \item Use regex to escape newlines within JSON strings
+    \item Use a more lenient JSON parser (e.g., \texttt{demjson3})
+    \item Post-process LLM output before parsing
+\end{enumerate}
+
+\subsection{Vector Store Configuration}
+
+\begin{itemize}
+    \item \textbf{Collection:} \texttt{study\_buddy\_docs}
+    \item \textbf{Embedding Model:} OpenAI \texttt{text-embedding-3-small}
+    \item \textbf{Chunk Size:} 1000 characters
+    \item \textbf{Chunk Overlap:} 200 characters
+    \item \textbf{Score Threshold:} 0.1 (lowered from 0.3)
+\end{itemize}
+
+% ============================================
+\section{Development Setup}
+% ============================================
+
+\subsection{Prerequisites}
+\begin{itemize}
+    \item Python 3.11+
+    \item Node.js 18+
+    \item MongoDB
+    \item API Keys: Anthropic, OpenAI (optional: Google)
+\end{itemize}
+
+\subsection{Backend Setup}
+\begin{verbatim}
+cd /path/to/aiserious
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+\end{verbatim}
+
+\subsection{Frontend Setup}
+\begin{verbatim}
+cd frontend
+npm install
+npm run dev
+\end{verbatim}
+
+\subsection{Environment Variables}
+\begin{verbatim}
+ANTHROPIC_API_KEY=your_key
+OPENAI_API_KEY=your_key
+MONGODB_URI=mongodb://localhost:27017
+\end{verbatim}
+
+% ============================================
+\section{Conclusion}
+% ============================================
+
+Study Buddy is a powerful AI learning platform that needs some fixes before production use. The main issues are related to JSON parsing of LLM outputs. Once these are resolved, all features should work correctly with the uploaded course materials.
+
+\vspace{1cm}
+
+\begin{center}
+\textcolor{primary}{\rule{0.5\textwidth}{1pt}}
+
+\textit{Document generated: January 14, 2026}
+
+\textcolor{primary}{\rule{0.5\textwidth}{1pt}}
+\end{center}
+
+\end{document}
